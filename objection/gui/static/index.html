@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>objection GUI</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">objection <span class="brand-sub">GUI</span></div>
+  <span id="status" class="pill pill-off">disconnected</span>
+  <span id="target-info" class="muted"></span>
+  <span class="spacer"></span>
+  <span id="pending" class="muted"></span>
+  <button class="btn" id="btn-resume" disabled title="Resume the attached process">Resume</button>
+  <button class="btn" id="btn-reconnect" disabled title="Re-inject the agent into the current process">Reconnect</button>
+  <button class="btn btn-danger" id="btn-disconnect" disabled>Disconnect</button>
+</header>
+
+<main>
+  <aside id="sidebar">
+    <section>
+      <h3>Connect</h3>
+      <form id="connect-form">
+        <label>Connection
+          <select name="connection">
+            <option value="usb">USB</option>
+            <option value="network">Network (remote frida-server)</option>
+            <option value="local">Local (iOS Simulator)</option>
+          </select>
+        </label>
+        <div id="network-fields" class="grid-2" hidden>
+          <label>Host <input name="host" value="127.0.0.1"></label>
+          <label>Port <input name="port" type="number" value="27042"></label>
+        </div>
+        <label>
+          <span class="label-row">Device <button type="button" class="link" id="btn-refresh-devices">refresh</button></span>
+          <select name="serial" id="device-select"></select>
+        </label>
+
+        <label>
+          <span class="label-row">Target <button type="button" class="link" id="btn-load-apps">load apps</button></span>
+          <input name="target" id="target-input" list="app-list" autocomplete="off" placeholder="com.example.app or pid">
+        </label>
+        <datalist id="app-list"></datalist>
+
+        <div class="checks">
+          <label><input type="checkbox" name="spawn"> Spawn the app</label>
+          <label><input type="checkbox" name="no_pause"> Do not pause after spawn</label>
+          <label><input type="checkbox" name="foremost"> Use the foremost app</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Connect</button>
+      </form>
+    </section>
+
+    <section class="grow">
+      <h3>Commands</h3>
+      <input id="cmd-filter" class="search" placeholder="Filter commands..." autocomplete="off">
+      <div id="cmd-tree"></div>
+    </section>
+  </aside>
+
+  <section id="center">
+    <!-- objection console -->
+    <div class="pane active" id="pane-objection">
+      <div id="quick" class="chips"></div>
+      <div id="console" aria-live="polite"></div>
+      <form id="cmd-form" class="prompt-bar">
+        <span class="prompt">objection&gt;</span>
+        <input id="cmd-input" autocomplete="off" spellcheck="false"
+               placeholder="Type a command, e.g. env   (Up/Down for history)">
+        <button class="btn btn-primary" type="submit">Run</button>
+        <button class="btn" type="button" id="btn-clear">Clear</button>
+      </form>
+    </div>
+  </section>
+
+  <aside id="right">
+    <section>
+      <h3>Device screen
+        <button class="btn btn-small" id="btn-screen">Start</button>
+      </h3>
+      <div id="screen-box">
+        <img id="screen-img" alt="Device screen" hidden>
+        <div id="screen-msg" class="muted small">Off. Press Start to mirror the device.</div>
+      </div>
+    </section>
+    <section>
+      <h3>Help</h3>
+      <pre id="help">Click a command in the tree to see its help.</pre>
+    </section>
+    <section class="grow">
+      <h3>Evaluate JavaScript</h3>
+      <textarea id="js-src" spellcheck="false" placeholder="// runs inside the Frida agent"></textarea>
+      <button class="btn btn-primary btn-block" id="btn-eval" disabled>Evaluate</button>
+    </section>
+  </aside>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
