@@ -19,6 +19,10 @@
 
 Screenshots are available in the [wiki](https://github.com/sensepost/objection/wiki/Screenshots).
 
+## acknowledgements
+
+Huge thanks to [@leonjza](https://github.com/leonjza) and the [sensepost](https://github.com/sensepost) team for `objection`. This project is built on top of your toolkit: the commands, the Frida agent and the REPL logic are yours. This fork only adds a local web interface on top of them.
+
 ## interactive GUI
 
 `objection gui` starts a local web interface on top of the same commands the terminal REPL uses. It opens in your browser and lets you:
