@@ -23,6 +23,34 @@ Screenshots are available in the [wiki](https://github.com/sensepost/objection/w
 
 Huge thanks to [@leonjza](https://github.com/leonjza) and the [sensepost](https://github.com/sensepost) team for `objection`. This project is built on top of your toolkit: the commands, the Frida agent and the REPL logic are yours. This fork only adds a local web interface on top of them.
 
+### what changed
+
+- `objection gui`: a local web interface that opens in your browser and runs the same commands as the REPL.
+- Device and app selection, spawn / foremost / attach options, reconnect and disconnect.
+- Command tree with filter and help panel, plus quick actions for common tasks.
+- Live console with Frida agent messages, and a JavaScript evaluation panel.
+- Android device screen mirror (about one frame per second) through `adb`.
+- Token-protected API, bound to 127.0.0.1 by default.
+- Windows executable `objection-gui.exe` built from `packaging/objection_gui.py`.
+
+![Objection GUI overview](images/gui/gui-overview.png)
+
+### how to run
+
+Requirements: Python 3.11+, Node.js (only to build the agent), and Android platform-tools (`adb`) for the device screen.
+
+```sh
+git clone https://github.com/RealKerberos/Objection-GUI
+cd Objection-GUI
+pip install -e .
+cd agent && npm install && npm run build && cd ..
+python -m objection.console.cli gui
+```
+
+On Windows you can instead download `objection-gui.exe` from the Releases page and double-click it.
+
+Use this tool only on devices and apps you are authorized to test.
+
 ## interactive GUI
 
 `objection gui` starts a local web interface on top of the same commands the terminal REPL uses. It opens in your browser and lets you:
